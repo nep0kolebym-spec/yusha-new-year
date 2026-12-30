@@ -1,61 +1,420 @@
- я приготовил свой первый подарок какой-либо девушке, поэтому не суди строго. И я очень надеюсь, что это не последний мой подарок тебе.</p>
-  <p>Так что поправляй корону и готовься к небольшому приключению!</p>
-  <button onclick="nextPage(2)">А теперь мини-игра</button>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Для Юши 🎀</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Georgia, serif;
+  color: #542b37;
+  background: linear-gradient(145deg,#351722,#754052);
+}
+
+.page {
+  display: none;
+  min-height: 100vh;
+  padding: 35px 17px;
+  align-items: center;
+  justify-content: center;
+}
+
+.page.active {
+  display: flex;
+  animation: appear .5s ease;
+}
+
+.card {
+  width: 100%;
+  max-width: 650px;
+  padding: 30px 22px;
+  text-align: center;
+  border: 1px solid #e8b8c4;
+  border-radius: 25px;
+  background: #fff4eb;
+  box-shadow: 0 15px 45px #16070b70;
+}
+
+h1,h2 {
+  color: #994d65;
+  line-height: 1.3;
+}
+
+h1 { font-size: 32px; }
+
+p {
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+button {
+  border: 0;
+  border-radius: 30px;
+  padding: 14px 24px;
+  margin-top: 15px;
+  background: #a64f69;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+button:active { transform: scale(.97); }
+
+.bows { font-size: 35px; }
+
+.snowflake {
+  position: fixed;
+  top: -20px;
+  color: white;
+  z-index: 20;
+  pointer-events: none;
+  animation: snow linear forwards;
+}
+
+@keyframes snow {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: .1;
+  }
+}
+
+.game-card {
+  width: 100%;
+  max-width: 750px;
+  text-align: center;
+  padding: 20px 12px;
+  background: #fff4eb;
+  border-radius: 22px;
+}
+
+.room {
+  position: relative;
+  width: 100%;
+  margin: 15px auto;
+  overflow: hidden;
+  border-radius: 15px;
+}
+
+.room img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.target {
+  position: absolute;
+  width: 13%;
+  height: 11%;
+  padding: 0;
+  margin: 0;
+  border: 2px dashed transparent;
+  border-radius: 50%;
+  background: transparent;
+}
+
+.target:active {
+  background: #ffb5cc55;
+}
+
+.counter {
+  color: #994d65;
+  font-weight: bold;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: #16070bd9;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal.show { display: flex; }
+
+.modal-box {
+  background: #fff4eb;
+  padding: 30px;
+  border-radius: 22px;
+  max-width: 400px;
+  width: 100%;
+  text-align: center;
+}
+
+.sticker { font-size: 55px; }
+
+.cat-area {
+  height: 190px;
+  position: relative;
+  margin: 20px auto;
+  width: 200px;
+  touch-action: none;
+}
+
+.cat {
+  font-size: 100px;
+  position: absolute;
+  left: 45px;
+  top: 0;
+}
+
+.pompons {
+  position: absolute;
+  top: 115px;
+  left: 35px;
+  width: 130px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.pompon {
+  font-size: 30px;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+}
+
+.polaroid {
+  background: white;
+  padding: 12px 12px 5px;
+  width: min(85%,330px);
+  margin: 25px auto;
+  transform: rotate(-2deg);
+  box-shadow: 0 8px 25px #32111b50;
+}
+
+.polaroid img {
+  width: 100%;
+  display: block;
+}
+
+.wish { text-align: left; }
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- СТРАНИЦА 1 -->
+<section class="page active" id="page1">
+  <div class="card">
+    <div class="bows">🎀 🎀 🎀</div>
+    <h1>Ну что, Юш, вот и сюрприз!</h1>
+    <p>Так получилось, что я приготовил свой первый подарок какой-либо девушке, поэтому не суди строго. И я очень надеюсь, что это не последний мой подарок тебе.</p>
+    <p>Так что поправляй корону и готовься к небольшому приключению!</p>
+    <button onclick="go(2)">А теперь мини-игра</button>
+  </div>
 </section>
 
+<!-- СТРАНИЦА 2 -->
 <section class="page" id="page2">
-  <h1>Такс, теперь МПшка! 🎮</h1>
-  <p>Кажется, один новогодний подарок куда-то запропастился...</p>
-  <p>И угадай, кому теперь предстоит его искать?</p>
-  <p>Правильно, тебе!</p>
-  <p>Я оставил несколько подсказок, так что придётся проявить внимательность.</p>
-  <p>Не подведи, Юшка, подарок сам себя не найдёт.</p>
-  <button onclick="nextPage(3)">НАЧАТЬ ПОИСК</button>
+  <div class="card">
+    <h1>Такс, теперь МПшка! 🎮</h1>
+    <p>Кажется, один новогодний подарок куда-то запропастился...</p>
+    <p>И угадай, кому теперь предстоит его искать?</p>
+    <p>Правильно, тебе!</p>
+    <p>Я оставил несколько подсказок, так что придётся проявить внимательность.</p>
+    <p>Не подведи, Юшка, подарок сам себя не найдёт.</p>
+    <button onclick="go(3)">НАЧАТЬ ПОИСК</button>
+  </div>
 </section>
 
+<!-- СТРАНИЦА 3 -->
 <section class="page" id="page3">
-  <h1>Ну что, разуй глаза и ищи предметы 👀</h1>
-  <p>Здесь скоро появится наша игровая комната.</p>
-  <button onclick="nextPage(4)">Продолжить</button>
+  <div class="game-card">
+    <h2>Ну что, разуй глаза и ищи предметы 👀</h2>
+    <p class="counter">Найдено: <span id="count">0</span> из 3</p>
+
+    <div class="room">
+      <img src="room.PNG" alt="Комната для поиска">
+
+      <!-- Алиса: туалетный столик слева -->
+      <button class="target"
+        style="left:9%;top:51%;"
+        onclick="find('alice')"
+        aria-label="Алиса"></button>
+
+      <!-- Собака: диван справа -->
+      <button class="target"
+        style="left:76%;top:43%;"
+        onclick="find('dog')"
+        aria-label="Собака"></button>
+
+      <!-- iPad: кровать справа -->
+      <button class="target"
+        style="left:77%;top:62%;"
+        onclick="find('ipad')"
+        aria-label="iPad"></button>
+    </div>
+  </div>
 </section>
 
+<!-- ВСПЛЫВАЮЩЕЕ СООБЩЕНИЕ -->
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <div class="sticker" id="sticker">🎀</div>
+    <p id="message"></p>
+    <button id="modalButton" onclick="closeModal()">Продолжить</button>
+  </div>
+</div>
+
+<!-- СТРАНИЦА 4 -->
 <section class="page" id="page4">
-  <h1>Ну что, Юшка...</h1>
-  <h2>Дошла-таки!</h2>
-  <p>После всех этих поисков, бардака и подозрительно хорошего зрения ты наконец добралась до своего подарка.</p>
-  <p>Ну давай, открывай уже, не тяни кота за яйца!</p>
-  <div style="font-size:90px">🐱</div>
-  <button onclick="nextPage(5)">Открыть подарок 🎁</button>
+  <div class="card">
+    <h1>Ну что, Юшка...</h1>
+    <h2>Дошла-таки!</h2>
+    <p>После всех этих поисков, бардака и подозрительно хорошего зрения ты наконец добралась до своего подарка.</p>
+    <p>Ну давай, открывай уже, не тяни кота за яйца!</p>
+
+    <div class="cat-area">
+      <div class="cat" id="cat">🐱</div>
+      <div class="pompons">
+        <div class="pompon">⚪</div>
+        <div class="pompon">⚪</div>
+      </div>
+    </div>
+
+    <p>Потяни котика за помпоны вниз ↓</p>
+  </div>
 </section>
 
+<!-- СТРАНИЦА 5 -->
 <section class="page" id="page5">
-  <h1>С Новым годом, Юшка! ❤️</h1>
-  <p>Ну вот и наступает Новый год. Новые возможности, новые мечты, новые цели и, надеюсь, много счастливых моментов. Хочется пожелать, чтобы в этом году всё складывалось именно так, как тебе хочется. Чтобы рядом были искренние люди, чтобы поводов для улыбки становилось всё больше, а поводов для переживаний — всё меньше.</p>
-  <p>Пусть прошлые ошибки станут опытом, трудности останутся позади, а впереди ждут приятные сюрпризы, большие победы и незабываемые моменты. Желаю никогда не терять веру в себя, не бояться перемен и всегда находить силы идти вперёд.</p>
-  <p>Пусть этот год станет особенным, наполненным теплом, любовью, искренностью и людьми, рядом с которыми можно быть самим собой. И самое главное — пусть ты будешь по-настоящему счастлива. С Новым годом!</p>
-  <div style="font-size:35px">🎆 ✨ 🎇</div>
+  <div class="card">
+    <h1>С Новым годом, Юшка! ❤️</h1>
+
+    <div class="polaroid">
+      <img src="photo.JPG" alt="Наша фотография">
+      <p>Наш маленький момент ✨</p>
+    </div>
+
+    <div class="wish">
+      <p>Ну вот и наступает Новый год. Новые возможности, новые мечты, новые цели и, надеюсь, много счастливых моментов. Хочется пожелать, чтобы в этом году всё складывалось именно так, как тебе хочется. Чтобы рядом были искренние люди, чтобы поводов для улыбки становилось всё больше, а поводов для переживаний — всё меньше.</p>
+
+      <p>Пусть прошлые ошибки станут опытом, трудности останутся позади, а впереди ждут приятные сюрпризы, большие победы и незабываемые моменты. Желаю никогда не терять веру в себя, не бояться перемен и всегда находить силы идти вперёд.</p>
+
+      <p>Пусть этот год станет особенным, наполненным теплом, любовью, искренностью и людьми, рядом с которыми можно быть самим собой. И самое главное — пусть ты будешь по-настоящему счастлива. С Новым годом!</p>
+    </div>
+
+    <div style="font-size:35px">✨ 🎆 🎇 🎆 ✨</div>
+  </div>
 </section>
 
 <script>
-function nextPage(number) {
-  document.querySelectorAll('.page').forEach(page => {
-    page.classList.remove('active');
+function go(number) {
+  document.querySelectorAll('.page').forEach(p => {
+    p.classList.remove('active');
   });
-
   document.getElementById('page' + number).classList.add('active');
+  window.scrollTo(0,0);
 }
 
-setInterval(() => {
-  const snow = document.createElement('div');
-  snow.className = 'snow';
-  snow.textContent = '❄';
-  snow.style.left = Math.random() * 100 + 'vw';
-  snow.style.fontSize = (12 + Math.random() * 15) + 'px';
-  snow.style.animationDuration = (4 + Math.random() * 5) + 's';
-  document.body.appendChild(snow);
+const found = {
+  ipad: false,
+  dog: false,
+  alice: false
+};
 
-  setTimeout(() => snow.remove(), 10000);
+const texts = {
+  ipad: 'Ну да, конечно, PUBG — дело святое.',
+  dog: 'Ну собаку-то свою хотя бы не потеряла.',
+  alice: 'Ну кто ж ещё будет музыку тебе включать.'
+};
+
+function find(item) {
+  if (found[item]) return;
+
+  found[item] = true;
+
+  document.getElementById('count').textContent =
+    Object.values(found).filter(Boolean).length;
+
+  document.getElementById('message').textContent = texts[item];
+  document.getElementById('sticker').textContent =
+    item === 'dog' ? '😂 🐶' : '🎀';
+
+  document.getElementById('modalButton').textContent = 'Продолжить';
+  document.getElementById('modalButton').onclick = closeModal;
+
+  document.getElementById('modal').classList.add('show');
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('show');
+
+  if (Object.values(found).every(Boolean)) {
+    document.getElementById('message').textContent =
+      'Ну ты в очках, это читы. Ладно, давай к подарку';
+
+    document.getElementById('sticker').textContent = '🎁';
+
+    document.getElementById('modalButton').textContent = 'К ПОДАРКУ';
+    document.getElementById('modalButton').onclick = () => {
+      document.getElementById('modal').classList.remove('show');
+      go(4);
+    };
+
+    document.getElementById('modal').classList.add('show');
+  }
+}
+
+// Перетаскивание помпонов
+let startY = 0;
+let dragging = false;
+let unlocked = false;
+
+document.querySelectorAll('.pompon').forEach(p => {
+  p.addEventListener('pointerdown', e => {
+    if (unlocked) return;
+    dragging = true;
+    startY = e.clientY;
+    p.setPointerCapture(e.pointerId);
+  });
+
+  p.addEventListener('pointermove', e => {
+    if (!dragging || unlocked) return;
+
+    const distance = Math.max(0, e.clientY - startY);
+    p.style.transform = `translateY(${distance}px)`;
+
+    if (distance > 75) {
+      unlocked = true;
+      document.getElementById('cat').style.transform = 'translateY(90px)';
+      document.querySelector('.pompons').style.transform = 'translateY(90px)';
+
+      setTimeout(() => go(5), 800);
+    }
+  });
+
+  p.addEventListener('pointerup', () => {
+    dragging = false;
+    if (!unlocked) p.style.transform = 'translateY(0)';
+  });
+});
+
+// Снег
+setInterval(() => {
+  const s = document.createElement('div');
+  s.className = 'snowflake';
+  s.textContent = '❄';
+  s.style.left = Math.random() * 100 + 'vw';
+  s.style.fontSize = (12 + Math.random() * 15) + 'px';
+  s.style.animationDuration = (5 + Math.random() * 7) + 's';
+  document.body.appendChild(s);
+  setTimeout(() => s.remove(), 12000);
 }, 350);
 </script>
 
-</body</html>
+</body>
+</html> 
